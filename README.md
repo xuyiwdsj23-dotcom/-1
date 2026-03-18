@@ -1,0 +1,2 @@
+一个使用简单 Java 测试开发制作的网页版方块移动射击游戏可以作为修改配置和开发类似类型游戏扩展的基本模板,代码中已经标好注释（按键可更改,黄色为障碍物，红色为向玩家主动射击的敌人，两个都会游戏失败，蓝色方块为玩家弹药的补充）
+A web-based block movement shooting game developed using simple Java test development can serve as a basic template for modifying configurations and developing similar types of game extensions. Comments are already marked in the code (keys can be changed, yellow for obstacles, red for enemies that actively shoot at the player, both cause game failure, blue blocks for player ammunition replenishment).
