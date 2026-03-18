@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D平面跑酷游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入Three.js库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        <!-- 十字准星 -->
+        <div id="crosshair"></div>
+        <!-- 分数显示 - 右上角 -->
+        <div class="score-display">分数: <span id="score">0</span></div>
+        
+        <!-- 弹药显示 - 右下角 -->
+        <div class="ammo-display">弹药: <span id="ammo">5</span>/<span id="maxAmmo">5</span></div>
+        
+        <!-- 游戏结束界面 -->
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>游戏结束</h2>
+            <p>最终分数: <span id="finalScore">0</span></p>
+            <button onclick="restartGame()">重新开始</button>
+            <button onclick="showMainMenu()">返回主菜单</button>
+        </div>
+        
+        <!-- 主界面 -->
+        <div class="main-menu" id="mainMenu" style="display: block;">
+            <h1>3D方块小游戏</h1>
+            <button onclick="startGame()">开始游戏</button>
+            <button onclick="showSettings()">设置</button>
+            <button onclick="exitGame()">退出游戏</button>
+        </div>
+        
+        <!-- 设置界面 -->
+        <div class="settings-menu" id="settingsMenu" style="display: none;">
+            <h2>设置</h2>
+            <div class="setting-item">
+                <label>控制灵敏度: <span id="sensitivityValue">0.08</span></label>
+                <input type="range" id="sensitivitySlider" min="0.01" max="0.2" step="0.01" value="0.08">
+            </div>
+            <div class="setting-item">
+                <label>难度:</label>
+                <select id="difficultySelect">
+                    <option value="easy">简单</option>
+                    <option value="normal" selected>普通</option>
+                    <option value="hard">困难</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>视角移动方式:</label>
+                <select id="cameraControlSelect">
+                    <option value="mouse" selected>鼠标控制</option>
+                    <option value="keyboard">键盘控制</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>操作按键设置:</label>
+                <div class="key-binding">
+                    <label>向前: <input type="text" id="keyForward" value="W" readonly></label>
+                    <button onclick="bindKey('keyForward')">更改</button>
+                </div>
+                <div class="key-binding">
+                    <label>向后: <input type="text" id="keyBackward" value="S" readonly></label>
+                    <button onclick="bindKey('keyBackward')">更改</button>
+                </div>
+                <div class="key-binding">
+                    <label>向左: <input type="text" id="keyLeft" value="A" readonly></label>
+                    <button onclick="bindKey('keyLeft')">更改</button>
+                </div>
+                <div class="key-binding">
+                    <label>向右: <input type="text" id="keyRight" value="D" readonly></label>
+                    <button onclick="bindKey('keyRight')">更改</button>
+                </div>
+                <div class="key-binding">
+                    <label>跳跃: <input type="text" id="keyJump" value="Space" readonly></label>
+                    <button onclick="bindKey('keyJump')">更改</button>
+                </div>
+                <div class="key-binding">
+                    <label>换弹: <input type="text" id="keyReload" value="R" readonly></label>
+                    <button onclick="bindKey('keyReload')">更改</button>
+                </div>
+                <div class="key-binding">
+                    <label>射击: <input type="text" id="keyShoot" value="鼠标左键" readonly></label>
+                    <button onclick="bindKey('keyShoot')">更改</button>
+                </div>
+            </div>
+            <button onclick="saveSettings()">保存设置</button>
+            <button onclick="showMainMenu()">返回</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

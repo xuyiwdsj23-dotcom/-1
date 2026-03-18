@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #1a1a1a;
+    z-index: 1;
+    border: none;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* 分数显示 - 右上角 */
+.score-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+/* 弹药显示 - 右下角 */
+.ammo-display {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 10;
+}
+
+.game-over h2 {
+    margin-bottom: 15px;
+    font-size: 36px;
+}
+
+.game-over p {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* 主界面样式 */
+.main-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 10;
+    width: 400px;
+}
+
+.main-menu h1 {
+    margin-bottom: 30px;
+    font-size: 48px;
+    color: #4CAF50;
+}
+
+.main-menu button {
+    width: 200px;
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+/* 设置界面样式 */
+.settings-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 10;
+    width: 400px;
+}
+
+.settings-menu h2 {
+    margin-bottom: 30px;
+    font-size: 36px;
+    color: #4CAF50;
+}
+
+.setting-item {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.setting-item label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.setting-item input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #333;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.setting-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #4CAF50;
+    cursor: pointer;
+}
+
+.setting-item input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #4CAF50;
+    cursor: pointer;
+    border: none;
+}
+
+.setting-item select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+}
+
+.key-binding {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.key-binding label {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.key-binding input {
+    width: 50px;
+    text-align: center;
+    margin: 0 10px;
+    padding: 5px;
+    border-radius: 3px;
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+}
+
+.key-binding button {
+    width: 80px;
+    padding: 5px;
+    border-radius: 3px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.key-binding button:hover {
+    background: #45a049;
+}
+
+/* 十字准星样式 */
+#crosshair {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+#crosshair::before,
+#crosshair::after {
+    content: '';
+    position: absolute;
+    background-color: white;
+    border: 1px solid black;
+}
+
+/* 准星伪元素样式 */
+#crosshair::before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 3px;
+    top: 6px;
+    left: 0;
+    background: linear-gradient(to right, white 0%, white 30%, transparent 30%, transparent 70%, white 70%, white 100%);
+    border: 1px solid black;
+}
+
+#crosshair::after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    height: 15px;
+    top: 0;
+    left: 6px;
+    background: linear-gradient(to bottom, white 0%, white 30%, transparent 30%, transparent 70%, white 70%, white 100%);
+    border: 1px solid black;
+}
